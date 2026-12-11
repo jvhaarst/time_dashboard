@@ -57,7 +57,7 @@
       </div>
       <div class="tile">
         <div class="tile-label">Locked for</div>
-        <div class="tile-value">{{ locked_for or '&gt; ' ~ calendar_days ~ 'd' }}</div>
+        <div class="tile-value">{% if locked_for %}{{ locked_for }}{% else %}&gt; {{ calendar_days }}d{% endif %}</div>
         <div class="tile-note">{% if availability is not none %}{{ '%.3f'|format(availability * 100) }}% of {{ calendar_days }}d recorded{% endif %}</div>
       </div>
       <div class="tile">
